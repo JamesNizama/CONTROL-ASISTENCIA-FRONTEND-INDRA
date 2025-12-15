@@ -1,0 +1,270 @@
+.asistencia-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.asistencia-card {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.icon-wrapper {
+  display: inline-block;
+  padding: 1rem;
+  background-color: #e0e7ff;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.icon-wrapper i {
+  font-size: 2.5rem;
+  color: #4f46e5;
+}
+
+.title {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin: 0.5rem 0;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-top: 0.5rem;
+}
+
+.info-section {
+  background-color: #f3f4f6;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-item {
+  flex: 1;
+}
+
+.info-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.info-value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Estilos para la fila de horas de entrada/salida */
+.time-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.hora-registro {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #4f46e5;
+  letter-spacing: 0.05em;
+}
+
+.divider {
+  border-top: 1px solid #d1d5db;
+  margin: 1.5rem 0;
+}
+
+.action-section {
+  margin-top: 1.5rem;
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+.loading-state i {
+  font-size: 1.5rem;
+  color: #4f46e5;
+}
+
+.button-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.button-group-single {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.button-group-single .check-button {
+  width: 100%;
+  max-width: 400px;
+}
+
+.check-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  color: white;
+}
+
+.btn-check-in {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.btn-check-in:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-check-out {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.btn-check-out:hover:not(:disabled) {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(239, 68, 68, 0.3);
+}
+
+.check-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.check-button i {
+  font-size: 1.125rem;
+}
+
+.info-alert {
+  padding: 1rem;
+  border-radius: 0.25rem;
+  margin-top: 1.5rem;
+}
+
+.alert-success {
+  background-color: #d1fae5;
+  border-left: 4px solid #10b981;
+}
+
+.alert-error {
+  background-color: #fee2e2;
+  border-left: 4px solid #ef4444;
+}
+
+.alert-content {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.alert-icon {
+  flex-shrink: 0;
+}
+
+.alert-success .alert-icon i {
+  color: #10b981;
+}
+
+.alert-error .alert-icon i {
+  color: #ef4444;
+}
+
+.alert-text {
+  flex: 1;
+}
+
+.alert-text p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.alert-success .alert-text p {
+  color: #065f46;
+}
+
+.alert-error .alert-text p {
+  color: #991b1b;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .info-grid {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .info-item {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .button-group {
+    grid-template-columns: 1fr;
+  }
+  
+  .asistencia-container {
+    padding: 1rem 0.5rem;
+  }
+
+  .asistencia-card {
+    padding: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .icon-wrapper i {
+    font-size: 2rem;
+  }
+}

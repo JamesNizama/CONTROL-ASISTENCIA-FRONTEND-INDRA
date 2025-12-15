@@ -1,0 +1,175 @@
+<div class="register-container">
+  <div class="card">
+    <div class="card-header">
+      <h2>Registro de Usuario</h2>
+      <p>Complete el formulario para crear un nuevo usuario</p>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+        
+        <!-- Email/Username -->
+        <div class="form-group">
+          <label for="username">Correo Electrónico <span class="required">*</span></label>
+          <input
+            type="email"
+            id="username"
+            formControlName="username"
+            class="form-control"
+            placeholder="usuario@ejemplo.com"
+            [class.is-invalid]="username?.invalid && username?.touched"
+          />
+          <div class="error-message" *ngIf="username?.invalid && username?.touched">
+            <span *ngIf="username?.errors?.['required']">El correo es requerido</span>
+            <span *ngIf="username?.errors?.['email']">Ingrese un correo válido</span>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Contraseña <span class="required">*</span></label>
+          <div class="password-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              formControlName="password"
+              class="form-control"
+              placeholder="Mínimo 3 caracteres"
+              [class.is-invalid]="password?.invalid && password?.touched"
+            />
+            <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+              {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+            </button>
+          </div>
+          <div class="error-message" *ngIf="password?.invalid && password?.touched">
+            <span *ngIf="password?.errors?.['required']">La contraseña es requerida</span>
+            <span *ngIf="password?.errors?.['minlength']">Mínimo 3 caracteres</span>
+          </div>
+        </div>
+
+        <!-- Nombres -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombres">Nombres <span class="required">*</span></label>
+            <input
+              type="text"
+              id="nombres"
+              formControlName="nombres"
+              class="form-control"
+              placeholder="Nombres"
+              [class.is-invalid]="nombres?.invalid && nombres?.touched"
+            />
+            <div class="error-message" *ngIf="nombres?.invalid && nombres?.touched">
+              <span *ngIf="nombres?.errors?.['required']">Los nombres son requeridos</span>
+              <span *ngIf="nombres?.errors?.['minlength']">Mínimo 2 caracteres</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apellidos -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="apellidoPaterno">Apellido Paterno <span class="required">*</span></label>
+            <input
+              type="text"
+              id="apellidoPaterno"
+              formControlName="apellidoPaterno"
+              class="form-control"
+              placeholder="Apellido Paterno"
+              [class.is-invalid]="apellidoPaterno?.invalid && apellidoPaterno?.touched"
+            />
+            <div class="error-message" *ngIf="apellidoPaterno?.invalid && apellidoPaterno?.touched">
+              El apellido paterno es requerido
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="apellidoMaterno">Apellido Materno <span class="required">*</span></label>
+            <input
+              type="text"
+              id="apellidoMaterno"
+              formControlName="apellidoMaterno"
+              class="form-control"
+              placeholder="Apellido Materno"
+              [class.is-invalid]="apellidoMaterno?.invalid && apellidoMaterno?.touched"
+            />
+            <div class="error-message" *ngIf="apellidoMaterno?.invalid && apellidoMaterno?.touched">
+              El apellido materno es requerido
+            </div>
+          </div>
+        </div>
+
+        <!-- DNI y Teléfono -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dni">DNI <span class="required">*</span></label>
+            <input
+              type="text"
+              id="dni"
+              formControlName="dni"
+              class="form-control"
+              placeholder="12345678"
+              maxlength="8"
+              [class.is-invalid]="dni?.invalid && dni?.touched"
+            />
+            <div class="error-message" *ngIf="dni?.invalid && dni?.touched">
+              <span *ngIf="dni?.errors?.['required']">El DNI es requerido</span>
+              <span *ngIf="dni?.errors?.['pattern']">DNI debe tener 8 dígitos</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono <span class="required">*</span></label>
+            <input
+              type="text"
+              id="telefono"
+              formControlName="telefono"
+              class="form-control"
+              placeholder="987654321"
+              maxlength="9"
+              [class.is-invalid]="telefono?.invalid && telefono?.touched"
+            />
+            <div class="error-message" *ngIf="telefono?.invalid && telefono?.touched">
+              <span *ngIf="telefono?.errors?.['required']">El teléfono es requerido</span>
+              <span *ngIf="telefono?.errors?.['pattern']">Teléfono debe tener 9 dígitos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="enabled" />
+            <span>Usuario activo</span>
+          </label>
+        </div>
+
+        <!-- Mensajes -->
+        <div class="alert" *ngIf="message" [ngClass]="{'alert-success': messageType === 'success', 'alert-error': messageType === 'error'}">
+          {{ message }}
+        </div>
+
+        <!-- Botones -->
+        <div class="button-group">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="loading"
+          >
+            <span *ngIf="!loading">Registrar Usuario</span>
+            <span *ngIf="loading">Registrando...</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="userForm.reset({ enabled: true })"
+            [disabled]="loading"
+          >
+            Limpiar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

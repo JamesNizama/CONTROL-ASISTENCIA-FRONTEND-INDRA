@@ -1,0 +1,178 @@
+<div class="history-container">
+  <div class="history-card">
+    <!-- Header con diseño similar al sidebar -->
+    <div class="header-section">
+      <div class="header-content">
+        <div class="icon-wrapper">
+          <i class="uil uil-history"></i>
+        </div>
+        <div class="header-text">
+          <h2 class="title">Historial de Asistencias</h2>
+          <p class="subtitle">Consulta filtrada por empleado y rango de fechas</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filters-section">
+      <form [formGroup]="filtrosForm" class="filters-form">
+        <div class="filters-grid">
+          <div class="filter-group">
+            <label for="idUser">
+              <i class="uil uil-user"></i>
+              Buscar Usuario
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="text" 
+                id="idUser" 
+                formControlName="idUser"
+                class="form-control"
+                placeholder="Nombre, apellido o ID">
+              <i class="uil uil-search input-icon"></i>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="fechaInicio">
+              <i class="uil uil-calendar-alt"></i>
+              Fecha Inicio
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="date" 
+                id="fechaInicio" 
+                formControlName="fechaInicio"
+                class="form-control">
+              <i class="uil uil-calender input-icon"></i>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="fechaFin">
+              <i class="uil uil-calendar-slash"></i>
+              Fecha Fin
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="date" 
+                id="fechaFin" 
+                formControlName="fechaFin"
+                class="form-control">
+              <i class="uil uil-calender input-icon"></i>
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <button 
+              type="button" 
+              class="btn btn-clear"
+              (click)="limpiarFiltros()">
+              <i class="uil uil-redo"></i>
+              Limpiar
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="results-badge">
+        <i class="uil uil-filter"></i>
+        <span>Mostrando <strong>{{ registrosFiltrados$ | async }}</strong> de <strong>{{ totalRegistros$ | async }}</strong> registros</span>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner"></div>
+      <span>Cargando registros...</span>
+    </div>
+
+    <!-- Error -->
+    <div class="info-alert alert-error" *ngIf="error && !loading">
+      <div class="alert-content">
+        <div class="alert-icon">
+          <i class="uil uil-exclamation-triangle"></i>
+        </div>
+        <div class="alert-text">
+          <p>{{ error }}</p>
+          <button class="btn btn-retry" (click)="recargarAsistencias()">
+            <i class="uil uil-redo"></i>
+            Reintentar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-section" *ngIf="!loading && !error">
+      <div class="table-wrapper">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th class="col-number">#</th>
+              <th class="col-id">
+                <i class="uil uil-user"></i>
+                ID
+              </th>
+              <th class="col-name">
+                <i class="uil uil-user-circle"></i>
+                Nombre
+              </th>
+              <th class="col-date">
+                <i class="uil uil-calendar-alt"></i>
+                Fecha
+              </th>
+              <th class="col-time">
+                <i class="uil uil-clock-three"></i>
+                Entrada
+              </th>
+              <th class="col-time">
+                <i class="uil uil-clock-nine"></i>
+                Salida
+              </th>
+              <th class="col-obs">
+                <i class="uil uil-comment-alt-notes"></i>
+                Observación
+              </th>
+              <th class="col-status">
+                <i class="uil uil-check-circle"></i>
+                Estado
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="(asistenciasFiltradas$ | async)?.length === 0">
+              <td colspan="8" class="empty-state">
+                <div class="empty-content">
+                  <i class="uil uil-inbox"></i>
+                  <p>No hay registros que coincidan con los filtros</p>
+                  <button class="btn btn-clear" (click)="limpiarFiltros()">
+                    <i class="uil uil-redo"></i>
+                    Limpiar filtros
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngFor="let asistencia of (asistenciasFiltradas$ | async); let i = index" class="table-row">
+              <td class="row-number">{{ i + 1 }}</td>
+              <td class="simple-text">{{ asistencia.idUser }}</td>
+              <td class="simple-text">
+                <span *ngIf="asistencia.nombres || asistencia.apellidos">
+                  {{ asistencia.nombres || '' }} {{ obtenerPrimerApellido(asistencia.apellidos) }}
+                </span>
+                <span *ngIf="!asistencia.nombres && !asistencia.apellidos">—</span>
+              </td>
+              <td class="simple-text">{{ formatearFecha(asistencia.fecha) }}</td>
+              <td class="simple-text">{{ formatearHora(asistencia.checkIn) }}</td>
+              <td class="simple-text">{{ formatearHora(asistencia.checkOut) }}</td>
+              <td class="simple-text">{{ asistencia.observacion || '—' }}</td>
+              <td class="simple-text">
+                {{ asistencia.checkOut ? 'COMPLETADO' : (asistencia.estado || 'PENDIENTE') }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

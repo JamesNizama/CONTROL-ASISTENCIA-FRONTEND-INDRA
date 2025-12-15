@@ -1,0 +1,63 @@
+<div class="checkin-container">
+  <div class="checkin-card">
+    <div class="header-section">
+      <div class="icon-wrapper">
+        <i class="fas fa-user-clock"></i>
+      </div>
+      <h2 class="title">Check-in / Check-out</h2>
+      <p class="subtitle">Registra tu entrada o salida</p>
+    </div>
+    
+    <div class="info-section">
+      <div class="info-grid">
+        <div class="info-item">
+          <p class="info-label">Usuario</p>
+          <p class="info-value">{{ userName }}</p>
+        </div>
+        <div class="info-item">
+          <p class="info-label">Fecha</p>
+          <p class="info-value">{{ currentDate | date:'dd/MM/yyyy' }}</p>
+        </div>
+        <div class="info-item">
+          <p class="info-label">Hora</p>
+          <p class="info-value">{{ currentTime }}</p>
+        </div>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="action-section">
+        <div class="status-wrapper">
+          <p class="status-label">Estado actual</p>
+          <div class="status-badge" [ngClass]="statusClass">
+            {{ statusText }}
+          </div>
+        </div>
+        
+        <button 
+          class="check-button" 
+          (click)="handleCheckAction()"
+          [disabled]="isProcessing">
+          <i class="fas" [ngClass]="buttonIcon"></i>
+          {{ buttonText }}
+        </button>
+      </div>
+    </div>
+    
+    <div class="info-alert" *ngIf="lastRecord">
+      <div class="alert-content">
+        <div class="alert-icon">
+          <i class="fas fa-info-circle"></i>
+        </div>
+        <div class="alert-text">
+          <p>
+            Tu último registro fue el 
+            <span class="highlight">{{ lastRecord.date | date:'dd/MM/yyyy' }}</span> 
+            con {{ lastRecord.type }} a las 
+            <span class="highlight">{{ lastRecord.time }}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

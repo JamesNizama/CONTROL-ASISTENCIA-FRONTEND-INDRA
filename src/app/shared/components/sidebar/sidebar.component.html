@@ -1,0 +1,64 @@
+<aside class="sidebar">
+  <!-- Header -->
+  <div class="sidebar-header">
+    <div class="logo">
+      <i class="uil uil-clock"></i>
+      <span class="logo-text">Control Asistencia</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li 
+        *ngFor="let item of mainMenu.defaultOptions"
+        class="nav-item"
+        [routerLink]="item.router" 
+        [queryParams]="item.query"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{exact: false}">
+        <div class="nav-link">
+          <i [ngClass]="['uil', item.icon]" class="nav-icon"></i>
+          <span class="nav-label">{{item.name}}</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="nav-separator" *ngIf="mainMenu.accessLink && mainMenu.accessLink.length > 0"></div>
+
+    <ul class="nav-list" *ngIf="mainMenu.accessLink && mainMenu.accessLink.length > 0">
+      <li 
+        *ngFor="let item of mainMenu.accessLink"
+        class="nav-item"
+        [routerLink]="item.router" 
+        [queryParams]="item.query"
+        routerLinkActive="active">
+        <div class="nav-link">
+          <i [ngClass]="['uil', item.icon]" class="nav-icon"></i>
+          <span class="nav-label">{{item.name}}</span>
+        </div>
+      </li>
+      <!-- Botón de Cerrar Sesión -->
+      <li class="nav-item" (click)="logout()">
+        <div class="nav-link">
+          <i class="uil uil-sign-out-alt nav-icon"></i>
+          <span class="nav-label">Cerrar Sesión</span>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Footer -->
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar">
+        <i class="uil uil-user"></i>
+      </div>
+      <div class="user-details">
+        <span class="user-id" *ngIf="userId">Código: {{ userId }}</span>
+        <span class="user-name" [title]="userEmail || userName">{{ userName }}</span>
+        <span class="user-role">{{ userRole }}</span>
+      </div>
+    </div>
+  </div>
+</aside>

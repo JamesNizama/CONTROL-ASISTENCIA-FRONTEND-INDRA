@@ -1,0 +1,182 @@
+<div class="horario-container">
+  <div class="horario-card">
+    <div class="header-section">
+      <div class="icon-wrapper">
+        <i class="fas fa-user-clock"></i>
+      </div>
+      <h2 class="title">Asignar Horario</h2>
+      <p class="subtitle">Ingresa el ID del usuario y configura su horario</p>
+    </div>
+
+    <div class="content-section">
+
+      <form [formGroup]="horarioForm" (ngSubmit)="guardarHorario()">
+        
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="idUser">
+              <i class="fas fa-user"></i>
+              ID Usuario
+              <span class="required">*</span>
+            </label>
+            <input 
+              type="number" 
+              id="idUser" 
+              formControlName="idUser"
+              class="form-control"
+              placeholder="ID del usuario"
+              [class.invalid]="isFieldInvalid('idUser')">
+            <div class="error-message" *ngIf="isFieldInvalid('idUser')">
+              <i class="fas fa-exclamation-circle"></i>
+              ID de usuario es requerido
+            </div>
+          </div>
+
+          <!-- Fecha -->
+          <div class="form-group">
+            <label for="fecha">
+              <i class="fas fa-calendar-alt"></i>
+              Fecha
+              <span class="required">*</span>
+            </label>
+            <input 
+              type="date" 
+              id="fecha" 
+              formControlName="fecha"
+              class="form-control"
+              [class.invalid]="isFieldInvalid('fecha')">
+            <div class="error-message" *ngIf="isFieldInvalid('fecha')">
+              <i class="fas fa-exclamation-circle"></i>
+              Fecha es requerida
+            </div>
+          </div>
+
+          <!-- Hora Entrada -->
+          <div class="form-group">
+            <label for="horaEntrada">
+              <i class="fas fa-sign-in-alt"></i>
+              Hora Entrada
+              <span class="required">*</span>
+            </label>
+            <input 
+              type="time" 
+              id="horaEntrada" 
+              formControlName="horaEntrada"
+              class="form-control"
+              [class.invalid]="isFieldInvalid('horaEntrada')">
+            <div class="error-message" *ngIf="isFieldInvalid('horaEntrada')">
+              <i class="fas fa-exclamation-circle"></i>
+              Hora de entrada es requerida
+            </div>
+          </div>
+
+          <!-- Hora Salida -->
+          <div class="form-group">
+            <label for="horaSalida">
+              <i class="fas fa-sign-out-alt"></i>
+              Hora Salida
+              <span class="required">*</span>
+            </label>
+            <input 
+              type="time" 
+              id="horaSalida" 
+              formControlName="horaSalida"
+              class="form-control"
+              [class.invalid]="isFieldInvalid('horaSalida')">
+            <div class="error-message" *ngIf="isFieldInvalid('horaSalida')">
+              <i class="fas fa-exclamation-circle"></i>
+              Hora de salida es requerida
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="toleranciaMin">
+              <i class="fas fa-hourglass-half"></i>
+              Tolerancia (min)
+            </label>
+            <input 
+              type="number" 
+              id="toleranciaMin" 
+              formControlName="toleranciaMin"
+              class="form-control"
+              min="0"
+              max="60"
+              placeholder="15">
+          </div>
+
+          <div class="form-group">
+            <label for="estado">
+              <i class="fas fa-toggle-on"></i>
+              Estado
+              <span class="required">*</span>
+            </label>
+            <select id="estado" formControlName="estado" class="form-control">
+              <option *ngFor="let estado of estadosDisponibles" [value]="estado">
+                {{ estado }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group form-full-width">
+          <label for="observacion">
+            <i class="fas fa-file-alt"></i>
+            Observación
+          </label>
+          <textarea 
+            id="observacion" 
+            formControlName="observacion"
+            class="form-control"
+            rows="2"
+            placeholder="Detalles adicionales del horario (opcional)"></textarea>
+          <div class="char-counter">
+            <i class="fas fa-keyboard"></i>
+            {{ horarioForm.get('observacion')?.value?.length || 0 }} / 500
+          </div>
+        </div>
+
+        <!-- Mensajes -->
+        <div class="info-alert alert-success" *ngIf="mensaje">
+          <div class="alert-content">
+            <div class="alert-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="alert-text">
+              <p>{{ mensaje }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-alert alert-error" *ngIf="mensajeError">
+          <div class="alert-content">
+            <div class="alert-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="alert-text">
+              <p>{{ mensajeError }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            class="btn btn-success"
+            [disabled]="loading || horarioForm.invalid">
+            <i class="fas fa-save"></i>
+            <span *ngIf="!loading">GUARDAR HORARIO</span>
+            <span *ngIf="loading">Guardando...</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="btn btn-secondary"
+            [disabled]="loading"
+            (click)="limpiarFormulario()">
+            <i class="fas fa-eraser"></i>
+            Limpiar
+          </button>
+        </div>
+      </form>

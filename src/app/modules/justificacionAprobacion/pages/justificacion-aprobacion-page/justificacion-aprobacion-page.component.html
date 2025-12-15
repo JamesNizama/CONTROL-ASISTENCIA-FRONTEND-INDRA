@@ -1,0 +1,239 @@
+<div class="aprobacion-container">
+  <div class="aprobacion-card">
+    <div class="header-section">
+      <div class="icon-wrapper">
+        <i class="fas fa-clipboard-check"></i>
+      </div>
+      <h2 class="title">Aprobación de Justificaciones</h2>
+      <p class="subtitle">Revisa y responde las solicitudes pendientes</p>
+    </div>
+
+    <!-- Loader -->
+    <div class="loading-state" *ngIf="cargando">
+      <i class="fas fa-spinner fa-spin"></i>
+      <span>Cargando justificaciones...</span>
+    </div>
+
+    <!-- Lista de Justificaciones Pendientes -->
+    <div class="content-section" *ngIf="!cargando">
+      <div class="justificaciones-section" *ngIf="justificacionesPendientes.length > 0">
+        <h3 class="section-title">
+          <i class="fas fa-list"></i>
+          Justificaciones Pendientes ({{ justificacionesPendientes.length }})
+        </h3>
+        
+        <div class="justificaciones-lista">
+          <div class="justificacion-item" 
+               *ngFor="let justificacion of justificacionesPendientes">
+            
+            <div class="justificacion-header">
+              <div class="badges-group">
+                <span class="id-badge">#{{ justificacion.idJustificacion }}</span>
+                <span class="tipo-badge" [ngClass]="'tipo-' + justificacion.tipo.toLowerCase()">
+                  <i class="fas fa-tag"></i>
+                  {{ justificacion.tipo }}
+                </span>
+                <span class="estado-badge estado-pendiente">
+                  <i class="fas fa-clock"></i>
+                  {{ justificacion.estado }}
+                </span>
+              </div>
+            </div>
+            
+            <div class="divider-mini"></div>
+            
+            <div class="justificacion-info">
+              <div class="info-row">
+                <i class="fas fa-user"></i>
+                <div>
+                  <span class="info-label">Usuario:</span>
+                  <span class="info-value">{{ justificacion.idUser }}</span>
+                </div>
+              </div>
+              <div class="info-row">
+                <i class="fas fa-calendar"></i>
+                <div>
+                  <span class="info-label">Fecha Solicitud:</span>
+                  <span class="info-value">{{ justificacion.fechaSolicitud | date:'dd/MM/yyyy' }}</span>
+                </div>
+              </div>
+              <div class="info-row motivo-row">
+                <i class="fas fa-comment-alt"></i>
+                <div>
+                  <span class="info-label">Motivo:</span>
+                  <p class="motivo-text">{{ justificacion.motivo }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button 
+                type="button" 
+                class="btn-responder"
+                (click)="seleccionarJustificacion(justificacion)">
+                <i class="fas fa-reply"></i>
+                Responder
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sin justificaciones pendientes -->
+      <div class="empty-state" *ngIf="!cargando && justificacionesPendientes.length === 0">
+        <i class="fas fa-inbox"></i>
+        <h3>No hay justificaciones pendientes</h3>
+        <p>Todas las solicitudes han sido procesadas</p>
+      </div>
+
+      <!-- Formulario de Respuesta (ahora eliminado, se muestra en modal) -->
+
+      <!-- Mensajes -->
+      <div class="info-alert alert-success" *ngIf="mensaje">
+        <div class="alert-content">
+          <div class="alert-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="alert-text">
+            <p>{{ mensaje }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-alert alert-error" *ngIf="mensajeError">
+        <div class="alert-content">
+          <div class="alert-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <div class="alert-text">
+            <p>{{ mensajeError }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Modal de Respuesta -->
+  <div class="modal-overlay" *ngIf="mostrarModal" (click)="cerrarModal()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>
+          <i class="fas fa-reply"></i>
+          Responder Justificación #{{ justificacionSeleccionada?.idJustificacion }}
+        </h3>
+        <button class="btn-close" (click)="cerrarModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Detalles de la justificación seleccionada -->
+        <div class="justificacion-detalle">
+          <div class="detalle-row">
+            <span class="detalle-label">Usuario:</span>
+            <span class="detalle-value">{{ justificacionSeleccionada?.idUser }}</span>
+          </div>
+          <div class="detalle-row">
+            <span class="detalle-label">Tipo:</span>
+            <span class="tipo-badge" [ngClass]="'tipo-' + (justificacionSeleccionada?.tipo || '').toLowerCase()">
+              {{ justificacionSeleccionada?.tipo }}
+            </span>
+          </div>
+          <div class="detalle-row">
+            <span class="detalle-label">Fecha:</span>
+            <span class="detalle-value">{{ justificacionSeleccionada?.fechaSolicitud | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="detalle-row">
+            <span class="detalle-label">Motivo:</span>
+            <p class="detalle-motivo">{{ justificacionSeleccionada?.motivo }}</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Formulario de respuesta -->
+        <form [formGroup]="respuestaForm">
+          <!-- Usuario Acción (email del admin) -->
+          <div class="form-group">
+            <label for="usuarioAccion">
+              <i class="fas fa-user-shield"></i>
+              Email Administrador
+              <span class="required">*</span>
+            </label>
+            <input 
+              type="email" 
+              id="usuarioAccion" 
+              formControlName="usuarioAccion"
+              class="form-control"
+              readonly
+              [class.invalid]="isFieldInvalid('usuarioAccion')">
+            <div class="error-message" *ngIf="isFieldInvalid('usuarioAccion')">
+              <i class="fas fa-exclamation-circle"></i>
+              {{ getErrorMessage('usuarioAccion') }}
+            </div>
+          </div>
+
+          <!-- Observación -->
+          <div class="form-group">
+            <label for="observacion">
+              <i class="fas fa-file-alt"></i>
+              Observación
+            </label>
+            <textarea 
+              id="observacion" 
+              formControlName="observacion"
+              class="form-control"
+              rows="4"
+              placeholder="Agrega comentarios adicionales (opcional)"
+              [class.invalid]="isFieldInvalid('observacion')"></textarea>
+            <div class="char-counter">
+              <i class="fas fa-keyboard"></i>
+              {{ respuestaForm.get('observacion')?.value?.length || 0 }} / 500 caracteres
+            </div>
+            <div class="error-message" *ngIf="isFieldInvalid('observacion')">
+              <i class="fas fa-exclamation-circle"></i>
+              {{ getErrorMessage('observacion') }}
+            </div>
+          </div>
+
+          <!-- Mensaje de error en modal -->
+          <div class="modal-alert alert-error" *ngIf="mensajeError">
+            <i class="fas fa-exclamation-triangle"></i>
+            {{ mensajeError }}
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button 
+          type="button" 
+          class="btn btn-success"
+          [disabled]="enviando"
+          (click)="aprobar()">
+          <i class="fas fa-check"></i>
+          <span *ngIf="!enviando">APROBAR</span>
+          <span *ngIf="enviando">Procesando...</span>
+        </button>
+
+        <button 
+          type="button" 
+          class="btn btn-danger"
+          [disabled]="enviando"
+          (click)="rechazar()">
+          <i class="fas fa-times"></i>
+          <span *ngIf="!enviando">RECHAZAR</span>
+          <span *ngIf="enviando">Procesando...</span>
+        </button>
+
+        <button 
+          type="button" 
+          class="btn btn-secondary"
+          [disabled]="enviando"
+          (click)="cerrarModal()">
+          <i class="fas fa-ban"></i>
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>

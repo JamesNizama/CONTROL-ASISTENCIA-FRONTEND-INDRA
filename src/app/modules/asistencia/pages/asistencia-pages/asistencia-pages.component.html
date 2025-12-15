@@ -1,0 +1,92 @@
+<div class="asistencia-container">
+  <div class="asistencia-card">
+    <div class="header-section">
+      <div class="icon-wrapper">
+        <i class="fas fa-user-clock"></i>
+      </div>
+      <h2 class="title">Check-in / Check-out</h2>
+      <p class="subtitle">Registra tu entrada o salida</p>
+    </div>
+    
+    <div class="info-section">
+      <form [formGroup]="asistenciaForm">
+        <div class="info-grid">
+
+          <div class="info-item">
+            <p class="info-label">Usuario</p>
+            <p class="info-value">{{ currentUser || 'Cargando...' }}</p>
+          </div>
+          <div class="info-item">
+            <p class="info-label">Fecha</p>
+            <p class="info-value">{{ currentDate }}</p>
+          </div>
+          <div class="info-item">
+            <p class="info-label">Hora</p>
+            <p class="info-value">{{ currentTime }}</p>
+          </div>
+        </div>
+
+        <div class="info-grid time-grid">
+          <div class="info-item">
+            <p class="info-label">Hora de Entrada</p>
+            <p class="info-value hora-registro">{{ horaEntrada }}</p>
+          </div>
+          <div class="info-item">
+            <p class="info-label">Hora de Salida</p>
+            <p class="info-value hora-registro">{{ horaSalida }}</p>
+          </div>
+        </div>
+
+        <input type="hidden" formControlName="idUser" />
+
+        <div class="divider"></div>
+
+        <div class="action-section">
+
+          <div *ngIf="verificandoEstado" class="loading-state">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Verificando estado...</span>
+          </div>
+
+          <div *ngIf="!verificandoEstado" class="button-group-single">
+
+            <button
+              *ngIf="!tieneCheckInHoy"
+              type="button"
+              class="check-button btn-check-in"
+              (click)="onCheckIn()"
+              [disabled]="loading"
+            >
+              <i class="fas fa-sign-in-alt"></i>
+              <span *ngIf="!loading">Registrar Entrada</span>
+              <span *ngIf="loading">Procesando...</span>
+            </button>
+
+            <button
+              *ngIf="tieneCheckInHoy && horaSalida === '--:--:--'"
+              type="button"
+              class="check-button btn-check-out"
+              (click)="onCheckOut()"
+              [disabled]="loading"
+            >
+              <i class="fas fa-sign-out-alt"></i>
+              <span *ngIf="!loading">Registrar Salida</span>
+              <span *ngIf="loading">Procesando...</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    
+    <div class="info-alert" *ngIf="message" [ngClass]="messageType === 'success' ? 'alert-success' : 'alert-error'">
+      <div class="alert-content">
+        <div class="alert-icon">
+          <i class="fas" [ngClass]="messageType === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'"></i>
+        </div>
+        <div class="alert-text">
+          <p>{{ message }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
